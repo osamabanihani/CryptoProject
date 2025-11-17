@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crypto Lab - Encryption & Decryption</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- CryptoJS (AES + DES) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <!-- LEFT: Inputs -->
+    <div class="card">
+      <div class="header">
+        <div>
+          <div class="title">
+            <span class="logo-circle"></span> Crypto Lab
+          </div>
+          <div class="subtitle">Multi-Algorithm Encryption & Decryption</div>
+        </div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          LIVE
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inputText">Text</label>
+        <textarea id="inputText" placeholder="Write the text you want to encrypt or decrypt here..."></textarea>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="key">Key</label>
+          <input id="key" type="text" placeholder="Key / Shift / Permutation..." />
+        </div>
+
+        <div class="field">
+          <label for="algorithm">Algorithm</label>
+          <select id="algorithm">
+            <option value="caesar">Caesar Cipher</option>
+            <option value="base64">Base64</option>
+            <option value="aes">AES (CryptoJS)</option>
+            <option value="des">DES (CryptoJS)</option>
+            <option value="vernam">Vernam (One-Time Pad)</option>
+            <option value="vigenere">Vigenère</option>
+            <option value="playfair">Playfair Cipher</option>
+            <option value="hill">Hill 2x2</option>
+            <option value="railfence">Rail Fence</option>
+            <option value="columnar">Columnar Transposition</option>
+            <option value="monoalphabetic">Monoalphabetic</option>
+            <option value="polyalphabetic">Polyalphabetic</option>
+            <option value="autokey">Autokey</option>
+            <option value="elgamal">ElGamal (Demo)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="primary" id="encryptBtn">Encrypt</button>
+        <button class="secondary" id="decryptBtn">Decrypt</button>
+        <button class="clear" id="clearBtn">Clear</button>
+      </div>
+
+      <div class="hint" id="keyHint">
+       👆 Choose the algorithm and a simple description of the required key will appear here.
+      </div>
+
+      <div class="algo-badges">
+        <span>Caesar</span>
+        <span>Vigenère</span>
+        <span>Playfair</span>
+        <span>Hill</span>
+        <span>Rail Fence</span>
+        <span>Columnar</span>
+        <span>Monoalphabetic</span>
+        <span>Autokey</span>
+        <span>AES</span>
+        <span>DES</span>
+        <span>Vernam</span>
+        <span>ElGamal</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Result -->
+    <div class="card result-area">
+      <div class="header">
+        <div>
+          <div class="title" style="font-size:1.15rem;">
+            Output
+          </div>
+          <div class="subtitle">Encrypted / Decrypted text</div>
+        </div>
+      </div>
+
+      <textarea id="result" placeholder="The result will appear here..." readonly></textarea>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="index.js"></script>
+</body>
+</html>
